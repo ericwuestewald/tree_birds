@@ -76,19 +76,19 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 3. **Removed remaining threshold information, state size columns, and extent_2010_ha column**, the latter of which represented a different measure of tree density that doesn't match up with the remaining methods or measurements.
 4. **Reshaped columns with `pivot_long`** to combine years into one column and yearly loss values into another.
 5. **Pulled US and US state tree cover loss driver databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
-6. **reshaped columns with `pivot_wide`** to separate six individual reasons for tree cover loss and their respective loss amounts by state and year.
-7. **Used `mutate` to add three new columns combining temporary, permanent, and unknown tree cover loss drivers by state by year**.
-8. **Used `relocate` to move columns for easier visual grouping**.
-9. **Used is.na to convert NAs in newly created columns into 0s** so unreported values don't disturb other reported data.
-10. **Nulled unnecessary threshold and country columns of the tree cover loss driver data set**.
-11. **Used `left_join` by location and year to combine tree cover loss data with tree cover loss driver data**.
-12. **Renamed and standardized columns**.
-13. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss,  temporary tree cover loss, and unknown tree cover loss by common_region and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
-14. **Created new column showing remaining forest cover**
-15. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13. with the final product from `1_bbs_data_cleaning`**.
-16. **Removed duplicates**.
-17. **Used `filter` to remove NA values** from yearly_loss_ha, perm_tc_loss_ha, and temp_tc_loss_ha and create clean .csv file.
-18. **Converted hectares to square kilometers throughout** for easier graphing and to utilize a more commonly understood unit of measurement.
+6. **Converted hectares to square kilometers throughout** for easier graphing and to utilize a more commonly understood unit of measurement.
+7. **reshaped columns with `pivot_wide`** to separate six individual reasons for tree cover loss and their respective loss amounts by state and year.
+8. **Used `mutate` to add three new columns combining temporary, permanent, and unknown tree cover loss drivers by state by year**.
+9. **Used `relocate` to move columns for easier visual grouping**.
+10. **Used is.na to convert NAs in newly created columns into 0s** so unreported values don't disturb other reported data.
+11. **Nulled unnecessary threshold and country columns of the tree cover loss driver data set**.
+12. **Used `left_join` by location and year to combine tree cover loss data with tree cover loss driver data**.
+13. **Renamed and standardized columns**.
+14. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss, temporary tree cover loss, unknown tree cover loss, and specific driver data by common_region and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
+15. **Created new column showing remaining forest cover**
+16. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13. with the final product from `1_bbs_data_cleaning`**.
+17. **Removed duplicates**.
+18. **Used `filter` to remove NA values** from yearly_loss_ha, perm_tc_loss_ha, and temp_tc_loss_ha and create clean .csv file.
 
 ## **Known data issues:**
 -BBS indices are representative of whole integers but have been processed to average survey results across multiple routes, as well as adjustments for different types of bird behavior, expertise of the surveyor, and other expressions of uncertainty, making some numbers fractional and hard to immediately understand.
