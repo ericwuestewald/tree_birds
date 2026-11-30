@@ -77,7 +77,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 4. **Reshaped columns with `pivot_long`** to combine years into one column and yearly loss values into another.
 5. **Pulled US and US state tree cover loss driver databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
 6. **Converted hectares to square kilometers throughout** for easier graphing and to utilize a more commonly understood unit of measurement.
-7. **reshaped columns with `pivot_wide`** to separate six individual reasons for tree cover loss and their respective loss amounts by state and year.
+7. **Reshaped columns with `pivot_wide`** to separate six individual reasons for tree cover loss and their respective loss amounts by state and year.
 8. **Used `mutate` to add three new columns combining temporary, permanent, and unknown tree cover loss drivers by state by year**.
 9. **Used `relocate` to move columns for easier visual grouping**.
 10. **Used is.na to convert NAs in newly created columns into 0s** so unreported values don't disturb other reported data.
@@ -88,7 +88,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 15. **Created new column showing remaining forest cover**
 16. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13. with the final product from `1_bbs_data_cleaning`**.
 17. **Removed duplicates**.
-18. **Used `filter` to remove NA values** from yearly_loss_ha, perm_tc_loss_ha, and temp_tc_loss_ha and create clean .csv file.
+18. **Used `filter` to remove NA values** from yearly_loss_sqkm, perm_tc_loss_sqkm, and temp_tc_loss_sqkm and create clean .csv file.
 
 ## **Known data issues:**
 -BBS indices are representative of whole integers but have been processed to average survey results across multiple routes, as well as adjustments for different types of bird behavior, expertise of the surveyor, and other expressions of uncertainty, making some numbers fractional and hard to immediately understand.
