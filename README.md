@@ -65,7 +65,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 2. **Dropped french_comnmon_name, renamed english_common_name to common_name** to remove bloat and match with other data sets.
 3. **Created data frames reflecting common names for bird families and orders and combined them with species list using `left_join` by AOU** to ensure easy filtering by common names for hawks, woodpeckers, perching birds, and etc.
 4. **Used `rename` on BBS_Core_Indices_1996-2025.csv columns to match with amended_specieslist.csv, common order, and bird_families.csv data sets, then used `left_join` by AOU** to combine the four data sets.
-5. **Read in common_regions data set and combined it with `left_join` by region** to translate geographical regions, states, and country codes for easy filtering and contextual understanding.
+5. **Read in bbs_regions data set and combined it with `left_join` by region** to translate geographical regions, states, and country codes for easy filtering and contextual understanding.
 6. **Used `relocate` on columns** to arrange them in a more visually understandable order.
 7. **Removed duplicates**.
 8. **Used `filter` to remove NA values** from relative_abundance (index) and common_name columns and create a clean data set.
@@ -86,9 +86,9 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 13. **Used `left_join` by location and year to combine tree cover loss data with tree cover loss driver data**.
 14. **Renamed and standardized columns**.
 15. **Used `mutate` to create unknown_loss_sqkm column** from yearly_loss_sqkm - (temp_loss_sqkm + perm_loss_sqkm)). 
-16. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss, temporary tree cover loss, unknown tree cover loss, and specific driver data by common_region and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
+16. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss, temporary tree cover loss, unknown tree cover loss, and specific driver data by location and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
 17. **Used `mutate` to created new column showing remaining forest cover** from 2000 tree cover data - cum_perm_loss_sqkm
-18. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13 with the final product from `1_bbs_data_cleaning`**.
+18. **Used `left_join` by location and year to combine the tree cover loss data from step 13 with the final product from `1_bbs_data_cleaning`**.
 19. **Removed duplicates**.
 20. **Used `filter` to remove NA values** from yearly_loss_sqkm, perm_tc_loss_sqkm, and temp_tc_loss_sqkm and create clean .csv file.
 
