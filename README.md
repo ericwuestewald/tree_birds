@@ -87,7 +87,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 14. **Renamed and standardized columns**.
 15. **Used `mutate` to create unknown_loss_sqkm column** from yearly_loss_sqkm - (temp_loss_sqkm + perm_loss_sqkm)). 
 16. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss, temporary tree cover loss, unknown tree cover loss, and specific driver data by common_region and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
-17. **Used `mutate` to created new column showing remaining forest cover** from 2000 tree cover data - cum_yearly_loss_sqkm
+17. **Used `mutate` to created new column showing remaining forest cover** from 2000 tree cover data - cum_perm_loss_sqkm
 18. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13 with the final product from `1_bbs_data_cleaning`**.
 19. **Removed duplicates**.
 20. **Used `filter` to remove NA values** from yearly_loss_sqkm, perm_tc_loss_sqkm, and temp_tc_loss_sqkm and create clean .csv file.
