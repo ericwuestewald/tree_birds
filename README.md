@@ -73,22 +73,24 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 `2_tc_loss_data_cleaning.ipynb`
 1. **Pulled US and US state tree cover loss databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
 2. **Filtered data by 30 percent threshold tree canopy density** to match driver data set and commonly used thresholds for measuring tree cover loss.
-3. **Removed remaining threshold information, state size columns, and extent_2010_ha column**, the latter of which represented a different measure of tree density that doesn't match up with the remaining methods or measurements.
+3. **Removed remaining threshold information and extent_2010_ha column**, the latter of which represented a different measure of tree density that doesn't match up with the remaining methods or measurements.
 4. **Reshaped columns with `pivot_long`** to combine years into one column and yearly loss values into another.
-5. **Pulled US and US state tree cover loss driver databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
-6. **Converted hectares to square kilometers throughout** for easier graphing and to utilize a more commonly understood unit of measurement.
-7. **Reshaped columns with `pivot_wide`** to separate six individual reasons for tree cover loss and their respective loss amounts by state and year.
-8. **Used `mutate` to add three new columns combining temporary, permanent, and unknown tree cover loss drivers by state by year**.
-9. **Used `relocate` to move columns for easier visual grouping**.
-10. **Used is.na to convert NAs in newly created columns into 0s** so unreported values don't disturb other reported data.
-11. **Nulled unnecessary threshold and country columns of the tree cover loss driver data set**.
-12. **Used `left_join` by location and year to combine tree cover loss data with tree cover loss driver data**.
-13. **Renamed and standardized columns**.
-14. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss, temporary tree cover loss, unknown tree cover loss, and specific driver data by common_region and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
-15. **Created new column showing remaining forest cover**
-16. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13. with the final product from `1_bbs_data_cleaning`**.
-17. **Removed duplicates**.
-18. **Used `filter` to remove NA values** from yearly_loss_sqkm, perm_tc_loss_sqkm, and temp_tc_loss_sqkm and create clean .csv file.
+5. **Converted hectares to square kilometers** for easier graphing and to utilize a more commonly understood unit of measurement.
+6. **Pulled US and US state tree cover loss driver databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
+7. **Converted hectares to square kilometers**
+8. **Reshaped columns with `pivot_wide`** to separate six individual reasons for tree cover loss and their respective loss amounts by state and year.
+9. **Used `mutate` to add three new columns combining temporary, permanent, and unknown tree cover loss drivers by state by year**.
+10. **Used `relocate` to move columns for easier visual grouping**.
+11. **Used is.na to convert NAs in newly created columns into 0s** so unreported values don't disturb other reported data.
+12. **Nulled unnecessary threshold and country columns of the tree cover loss driver data set**.
+13. **Used `left_join` by location and year to combine tree cover loss data with tree cover loss driver data**.
+14. **Renamed and standardized columns**.
+15. **Used `mutate` to create unknown_loss_sqkm column** from yearly_loss_sqkm - (temp_loss_sqkm + perm_loss_sqkm)). 
+16. **Used `group_by` and `cum_sum` to create cumulative columns for yearly tree cover loss, permanent tree cover loss, temporary tree cover loss, unknown tree cover loss, and specific driver data by common_region and year.** Now the data reflects the individual yearly loss for these categories as well as the cumulative total loss for multiple points of analysis.
+17. **Used `mutate` to created new column showing remaining forest cover** from 2000 tree cover data - cum_yearly_loss_sqkm
+18. **Used `left_join` by common_region and year to combine the tree cover loss data from step 13 with the final product from `1_bbs_data_cleaning`**.
+19. **Removed duplicates**.
+20. **Used `filter` to remove NA values** from yearly_loss_sqkm, perm_tc_loss_sqkm, and temp_tc_loss_sqkm and create clean .csv file.
 
 ## **Known data issues:**
 -BBS indices are representative of whole integers but have been processed to average survey results across multiple routes, as well as adjustments for different types of bird behavior, expertise of the surveyor, and other expressions of uncertainty, making some numbers fractional and hard to immediately understand.
