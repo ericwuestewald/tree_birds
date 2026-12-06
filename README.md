@@ -44,9 +44,9 @@ tree_birds/
 │ └── tree_loss_data_2001-2025.csv
 │ └── us_state_bird_abundance_by_forest_loss_2001-2025.csv
 ├── figures/ ← plots and tables
-│ └── 2_top_15_states_total_tc_loss_2001-2025.png
-│ └── 2_top_15_states_perm_tc_loss_2001-2025.png
-│ └── 2_southern_states_tc_loss_stats_2001-2025.png
+│ └── 3_top_15_states_total_tc_loss_2001-2025.png
+│ └── 3_top_15_states_perm_tc_loss_2001-2025.png
+│ └── 3_southern_states_tc_loss_stats_2001-2025.png
 └── scripts/ ← notebooks, numbered in the order they run
 │ └── 0_project_setup.ipynb
 │ └── 1_bbs_data_cleaning.ipynb
