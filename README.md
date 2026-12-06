@@ -43,12 +43,17 @@ tree_birds/
 │ └── north_american_bird_abundance_1966-2025_clean.csv
 │ └── tree_loss_data_2001-2025.csv
 │ └── us_state_bird_abundance_by_forest_loss_2001-2025.csv
-├── figures/ ← plots and tables (coming in later scripts)
+├── figures/ ← plots and tables
+│ └── 2_top_15_states_total_tc_loss_2001-2025.png
+│ └── 2_top_15_states_perm_tc_loss_2001-2025.png
+│ └── 2_southern_states_tc_loss_stats_2001-2025.png
 └── scripts/ ← notebooks, numbered in the order they run
-├── 0_project_setup.ipynb
-└── 1_bbs_data_cleaning.ipynb
-└── 2_tc_loss_data_cleaning.ipynb
-└── 3_bbs_exploratory_analysis.ipynb
+│ └── 0_project_setup.ipynb
+│ └── 1_bbs_data_cleaning.ipynb
+│ └── 2_tc_loss_data_cleaning.ipynb
+│ └── 3_tree_cover_loss_analysis.ipynb
+│ └── 4_bird_abundance_analysis.ipynb
+│ └── 5_birds_vs_tc_loss_exploratory_analysis.ipynb
 ```
 
 ## How to run the code
@@ -56,8 +61,10 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 1. `scripts/0_project_setup.ipynb` creates the project folder and subfolders in Google Drive.
 2. `1_bbs_data_cleaning.ipynb` reads, joins, binds, preprocesses, and cleans raw files from the bbs_data folder, as well as bbs_regions.csv, bird_families.csv, and SpeciesList.csv, and writes amended_specieslist.csv and north_american_bird_abundance_1966-2025_clean.csv.
 3. `2_tc_loss_data_cleaning.ipynb` reads, joins, binds, reshapes, preprocesses, and cleans information from Global Nature Watch's tree cover loss and drivers spreadsheets (USA.xlsx) and writes tree_loss_data_2001-2025.csv and us_state_bird_abundance_by_forest_loss_2001-2025.csv.
-4. `3_bbs_exploratory_analysis.ipynb` loads in the .csvs from step 3. and begins processing them for sums, medians, correlations, and trends. This will soon be updated to build graphs and save figures to 'figures/'.
-5. Each notebook must first mount to Google Drive through Python, then switches to R runtime. 
+4. `3_tree_cover_loss_analysis.ipynb` loads in the tree cover loss csv from step 3 and examines it for broad trends across the U.S., the southern United States, and individual states.
+5. `4_bird_abundance_analysis.ipynb` loads in the bbs data csv from step 3 and uses it to graph overall changes in relative bird populations across the southern United States.
+6. `5_birds_vs_tc_loss_exploratory_analysis.ipynb` loads in both csvs from step # and uses them to look for broad correlations, trends, and connections between tree cover loss and changes in relative abundances of bird populations throughout the southern United States.
+7. Each notebook must first mount to Google Drive through Python, then switches to R runtime. 
 
 ## Data cleaning steps
 `1_bbs_data_cleaning`
