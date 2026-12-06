@@ -123,7 +123,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 7. **Alphabetized columns** by creating a new bird_cols variable that used `select` and `names` to gather all bird species columns and using `relocate(all_of(sort(bird_cols)))`.
 8. **Moved bird species columns to the front of the data frame and tree cover loss columns to the end for easier visual analysis in `ggcorr`** with `relocate`.
 9. **Used `filter` and `ggcorr` to create 8 correlation matrices for each state examining correlation for all 184 total bird species**
-10. **Used `filter` and `ggcorr` to create 8 correlation matrices for the total of all southern states examining correlation for all 184 total bird species**
+10. **Used `filter` and `ggcorr` to create 8 correlation matrices for the total of all southern states examining correlation for all 184 total bird species across 16 states**
 11. **Created a graph to chart the relative abundance of individual bird species vs tree loss over time**. The code converts sqkm to sqmi through `mutate(cum_perm_loss_sqmi = (cum_perm_loss_sqkm / 2.589988) / 10)`, plots one y variable based on relative_abundance and another based on tree cover loss / a scale factor (roughly the max value of tree cover loss / max value of the relative abundance), uses a `facet_wrap` by location, creates a `sec.axis` * the scale factor for permanent tree cover loss, uses `labs` to create a title and change title and color of legend, changes the color of the left and right y axis, and moves the legend to the bottom of the chart.
    
 ## **Known data issues:**
