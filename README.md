@@ -61,9 +61,9 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 1. `scripts/0_project_setup.ipynb` creates the project folder and subfolders in Google Drive.
 2. `1_bbs_data_cleaning.ipynb` reads, joins, binds, preprocesses, and cleans raw files from the bbs_data folder, as well as bbs_regions.csv, bird_families.csv, and SpeciesList.csv, and writes amended_specieslist.csv and north_american_bird_abundance_1966-2025_clean.csv.
 3. `2_tc_loss_data_cleaning.ipynb` reads, joins, binds, reshapes, preprocesses, and cleans information from Global Nature Watch's tree cover loss and drivers spreadsheets (USA.xlsx) and writes tree_loss_data_2001-2025.csv and us_state_bird_abundance_by_forest_loss_2001-2025.csv.
-4. `3_tree_cover_loss_analysis.ipynb` loads in the tree cover loss csv from step 3 and examines it for broad trends across the U.S., the southern United States, and individual states.
-5. `4_bird_abundance_analysis.ipynb` loads in the bbs data csv from step 3 and uses it to graph overall changes in relative bird populations across the southern United States.
-6. `5_birds_vs_tc_loss_exploratory_analysis.ipynb` loads in both csvs from step # and uses them to look for broad correlations, trends, and connections between tree cover loss and changes in relative abundances of bird populations throughout the southern United States.
+4. `3_tree_cover_loss_analysis.ipynb` loads in the tree cover loss csv from `2_tc_loss_data_cleaning.ipynb` and examines it for broad trends across the U.S., the southern United States, and individual states.
+5. `4_bird_abundance_analysis.ipynb` loads in the bbs data csv from `2_tc_loss_data_cleaning.ipynb` and uses it to graph overall changes in relative bird populations across the southern United States.
+6. `5_birds_vs_tc_loss_exploratory_analysis.ipynb` loads in both csvs from `2_tc_loss_data_cleaning.ipynb` and uses them to look for broad correlations, trends, and connections between tree cover loss and changes in relative abundances of bird populations throughout the southern United States.
 7. Each notebook must first mount to Google Drive through Python, then switches to R runtime. 
 
 ## Data cleaning steps
@@ -78,7 +78,7 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 8. **Used `filter` to remove NA values** from relative_abundance (index) and common_name columns and create a clean data set.
 
 `2_tc_loss_data_cleaning.ipynb`
-1. **Pulled US and US state tree cover loss databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
+1. **Pulled U.S. and U.S. state tree cover loss databases from Global Nature Watch excel spreadsheet, renamed columns to match, and combined them with `rbind`**.
 2. **Filtered data by 30 percent threshold tree canopy density** to match driver data set and commonly used thresholds for measuring tree cover loss.
 3. **Removed remaining threshold information and extent_2010_ha column**, the latter of which represented a different measure of tree density that doesn't match up with the remaining methods or measurements.
 4. **Reshaped columns with `pivot_long`** to combine years into one column and yearly loss values into another.
@@ -99,9 +99,36 @@ All scripts are Google Colab notebooks written in R. Run them in number order:
 19. **Removed duplicates**.
 20. **Used `filter` to remove NA values** from yearly_loss_sqkm, perm_tc_loss_sqkm, and temp_tc_loss_sqkm and create clean .csv file.
 
-## **Known data issues:**
--BBS indices are representative of whole integers but have been processed to average survey results across multiple routes, as well as adjustments for different types of bird behavior, expertise of the surveyor, and other expressions of uncertainty, making some numbers fractional and hard to immediately understand.
+`3_tree_cover_loss_analysis.ipynb`
+1. **Loaded in tree cover loss data** from `2_tc_loss_data_cleaning.ipynb`.
+2. **Calculated percentages of all variables** relative to total US tree cover loss data with `mutate` and `pct`.
+3. **Refined dataset to look  at total cumulative tree cover loss statistics from 2001-2025** by using `rename`, `relocate`, `select`, and `filter`**.
+4. **Created a shareable table organizing top 15 states responsible for largest total tree cover loss and the percentage of total US tree cover loss** by selecting location, total_loss_sqkm, and pct_total_loss, filtering US data into its own variable, using `slice_max` and `order_by` to select the top 15 states, and binding the US data variable back to the bottom. I also rounded the numbers for ease, used `tableGrob` to convert the table to a png and saved the figure.
+5. **Created a shareable table organizing top 15 states responsible for largest permanent tree cover loss and the percentage of total US permanent cover loss** by selecting location, total_loss_sqkm, and pct_total_loss, filtering U.S. data into its own variable, using `slice_max` and `order_by` to select the top 15 states, and binding the U.S. data variable back to the bottom. I also rounded the numbers for ease, used `tableGrob` to convert the table to a png and saved the figure.
+6. **Created a large, shareable data of statistics from census-designated US southern states organized in descending order based on total permanent tree cover loss** by filtering each state, using `arrange` and `desc` to sort, creating a new variable titled south_total that uses `bind_rows` and `summarise` `across` all columns that calculates total southern state percentages, filtering U.S. data into its own variable and using `bind_rows` to add US data to the end, and selecting *only* the total cumulative columns from 2001 to 2025. I also rounded the numbers for ease, used `tableGrob` to convert the table to a png and saved the figure.
 
+`4_bird_abundance_analysis.ipynb`
+1. **Loaded in bbs bird abundance data** from `2_tc_loss_data_cleaning.ipynb`.
+2. **Used `filter` to select only census-designated U.S. southern states and remove all unnecessary birds for this analysis**, including water birds (waterfowl, shorebirds, wood storks, cranes/rails/allies, pelicans/herons/ibises/allies, grebes, and frigates/cormorants/allies) and any additional marsh, desert, non-forest, and etc. birds (including the "Bank Swallow", "Barn Swallow", "Black-chinned Sparrow", "Black-tailed Gnatcatcher", "Black-throated Sparrow", "Boat-tailed Grackle", "Bobolink", "Burrowing Owl", "Cave Swallow", "Cactus Wren", "Canyon Towhee", "Canyon Wren", "Cassin's Sparrow", "Chihuahuan Raven", "Cliff Swallow", "Common Grackle", "Crissal Thrasher", "Curve-billed Thrasher", "Dickcissel", "Ferruginous Hawk", "European Starling", "Gambel's Quail", "Grasshopper Sparrow", "Greater Prairie-Chicken", "Greater Roadrunner", "Horned Lark", "House Sparrow", "Lark Bunting", "Lesser Nighthawk", "Marsh Wren", "Northern Harrier", "Northern Rough-winged Swallow", "Red-winged Blackbird", "Ring-necked Pheasant", "Rock Wren", "Rufous-crowned Sparrow", "Savannah Sparrow", "Scaled Quail", "Seaside Sparrow", "Swamp Sparrow", "Verdin", "Vesper Sparrow", "White-throated Swift", and "Yellow-headed Blackbird").
+3. **Used `ggplot` to create a graph looking at all remaining birds from 2001-2025 in the southern U.S. and `facet_wrap` to organize them by order**
+4. **Used `ggplot` to create an individual graph for each of these bird orders, facet wrapped by either location or common_family** (in the case of perching birds, which has a large number of individual families and species).
+
+`5_birds_vs_tc_loss_exploratory_analysis.ipynb`
+1. **Loaded in full bbs bird abundance and tree cover loss data** from `2_tc_loss_data_cleaning.ipynb`.
+2. **Used `filter` to select only census-designated U.S. southern states and remove all unnecessary birds for this analysis**, including water birds (waterfowl, shorebirds, wood storks, cranes/rails/allies, pelicans/herons/ibises/allies, grebes, and frigates/cormorants/allies) and any additional marsh, desert, non-forest, and etc. birds (including the "Bank Swallow", "Barn Swallow", "Black-chinned Sparrow", "Black-tailed Gnatcatcher", "Black-throated Sparrow", "Boat-tailed Grackle", "Bobolink", "Burrowing Owl", "Cave Swallow", "Cactus Wren", "Canyon Towhee", "Canyon Wren", "Cassin's Sparrow", "Chihuahuan Raven", "Cliff Swallow", "Common Grackle", "Crissal Thrasher", "Curve-billed Thrasher", "Dickcissel", "Ferruginous Hawk", "European Starling", "Gambel's Quail", "Grasshopper Sparrow", "Greater Prairie-Chicken", "Greater Roadrunner", "Horned Lark", "House Sparrow", "Lark Bunting", "Lesser Nighthawk", "Marsh Wren", "Northern Harrier", "Northern Rough-winged Swallow", "Red-winged Blackbird", "Ring-necked Pheasant", "Rock Wren", "Rufous-crowned Sparrow", "Savannah Sparrow", "Scaled Quail", "Seaside Sparrow", "Swamp Sparrow", "Verdin", "Vesper Sparrow", "White-throated Swift", and "Yellow-headed Blackbird").
+3. **Used `n_distinct` and `unique` to calculate the total remaining 184 bird species and organize them alphabetically**
+4. **Used `select` to graph only common_name, location, year, relative abundance, and cumulative tree cover loss variables**
+5. **Used `ggplot` to create a rough `geom_point` graph looking at total tree cover loss vs relative abundance**. This graph showed a rough inverse correlation, but had too many points to know for sure.
+6. **`Used pivot_wide to convert common_name column into individual columns with `values_from` relative_abundance column** for easier correlation analysis.
+7. **Alphabetized columns** by creating a new bird_cols variable that used `select` and `names` to gather all bird species columns and using `relocate(all_of(sort(bird_cols)))`.
+8. **Moved bird species columns to the front of the data frame and tree cover loss columns to the end for easier visual analysis in `ggcorr`** with `relocate`.
+9. **Used `filter` and `ggcorr` to create 8 correlation matrices for each state examining correlation for all 184 total bird species**
+10. **Used `filter` and `ggcorr` to create 8 correlation matrices for the total of all southern states examining correlation for all 184 total bird species**
+11. **Created a graph to chart the relative abundance of individual bird species vs tree loss over time**. The code converts sqkm to sqmi through `mutate(cum_perm_loss_sqmi = (cum_perm_loss_sqkm / 2.589988) / 10)`, plots one y variable based on relative_abundance and another based on tree cover loss / a scale factor (roughly the max value of tree cover loss / max value of the relative abundance), uses a `facet_wrap` by location, creates a `sec.axis` * the scale factor for permanent tree cover loss, uses `labs` to create a title and change title and color of legend, changes the color of the left and right y axis, and moves the legend to the bottom of the chart.
+   
+## **Known data issues:**
+-BBS indices are representative of whole integers but have been processed to average survey results across multiple routes, as well as adjustments for different types of bird behavior, expertise of the surveyor, and other expressions of uncertainty, making some numbers fractional and hard to immediately understand. 
+-2020 data is missing from the USGS BBS indices due to lack of collection during the COVID-19 Pandemic. 
 -Global Nature Watch's breakdowns of permanent and temporary data do not perfectly add up to total yearly losses. That small gap comes from tree cover loss that their model did not classify. The model is only run on areas where loss makes up at least .5% of a 1 kilometer cell, as very small loss areas are hard to classify accurately. This leaves some small, scattered areas of loss that are not assigned to any driver category. That area is best classified as an 'unknown' driver.
 
 ## Status and next steps
